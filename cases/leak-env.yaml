@@ -1,0 +1,7 @@
+services:
+  app:
+    image: node:24-slim
+    network_mode: none
+    init: false
+    command: node -e 'setInterval(() => {}, 1000)'
+    env_file: app.env

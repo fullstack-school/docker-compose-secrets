@@ -1,0 +1,40 @@
+services:
+  api:
+    build: .
+    environment:
+      PORT: ${PORT:-3000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    secrets: [database_url, session_secret, stripe_webhook_secret]
+    ports: ["3000:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set it in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set it in .env}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U app -d app
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  database_url:
+    file: ./secrets/database_url
+  session_secret:
+    file: ./secrets/session_secret
+  stripe_webhook_secret:
+    file: ./secrets/stripe_webhook_secret
+
+volumes:
+  pgdata:

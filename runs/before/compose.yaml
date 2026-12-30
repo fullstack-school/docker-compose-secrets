@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports: ["3000:3000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:18.7
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U app -d app
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

@@ -1,0 +1,18 @@
+# The file is 0600 on the host. Each service prints its uid, what it sees, and the secret if it can.
+# #region who
+services:
+  node-user:
+    image: node:24-slim
+    user: node
+    network_mode: none
+    command: sh -c 'id -u; ls -ln /run/secrets/pw; cat /run/secrets/pw'
+    secrets: [pw]
+  other-user:
+    image: node:24-slim
+    user: "12345"
+    network_mode: none
+    command: sh -c 'id -u; ls -ln /run/secrets/pw; cat /run/secrets/pw'
+    secrets: [{ source: pw, uid: "12345", mode: 0400 }]
+secrets:
+  pw: { file: ./pw.txt }
+# #endregion

@@ -1,0 +1,10 @@
+services:
+  app:
+    image: node:24-slim
+    user: node
+    network_mode: none
+    read_only: true
+    command: cat /run/secrets/pw
+    secrets: [pw]
+secrets:
+  pw: { file: ./pw.txt }

@@ -1,0 +1,31 @@
+{
+  "name": "docker-compose-secrets",
+  "private": true,
+  "type": "module",
+  "description": "A non-root Node API and Postgres on Docker Compose secrets, with a test for each permission trap and a leak check for CI.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "test:docker": "node --test --test-concurrency=1 test/docker/*.test.ts",
+    "report": "node scripts/report.ts",
+    "start": "node src/server.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.0.0"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "pg": "8.23.1"
+  }
+}

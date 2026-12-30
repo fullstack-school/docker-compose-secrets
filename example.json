@@ -1,0 +1,7 @@
+{
+  "name": "docker-compose-secrets",
+  "title": "How to use Docker Compose secrets when Node doesn't run as root",
+  "article": "https://fullstack.school/docker-compose-secrets/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

@@ -1,0 +1,22 @@
+# The same value from a variable, with no settings, with uid and mode, and with mode alone.
+x-show: &show
+  image: node:24-slim
+  user: node
+  network_mode: none
+  command: sh -c 'ls -ln /run/secrets/pw; cat /run/secrets/pw'
+
+services:
+  plain: { <<: *show, secrets: [pw] }
+  # #region owned
+  owned:
+    <<: *show
+    secrets:
+      - { source: pw, uid: "1000", gid: "1000", mode: 0400 }
+  # #endregion
+  mode-only:
+    <<: *show
+    secrets: [{ source: pw, mode: 0400 }]
+# #region source
+secrets:
+  pw: { environment: PW }
+# #endregion

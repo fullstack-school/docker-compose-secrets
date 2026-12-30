@@ -1,0 +1,33 @@
+# #region stack
+services:
+  api:
+    build: .
+    environment:
+      DB_HOST: db
+    secrets: [db_password, session_secret, webhook_secret]
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: postgres:18.7
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U app
+      interval: 1s
+      retries: 60
+
+secrets:
+  db_password: { file: ./secrets/db_password }
+  session_secret: { file: ./secrets/session_secret }
+  webhook_secret: { file: ./secrets/webhook_secret }
+
+volumes:
+  pgdata:
+# #endregion

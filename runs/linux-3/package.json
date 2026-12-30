@@ -1,0 +1,13 @@
+{
+  "name": "plans-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "dev": "SECRETS_DIR=secrets node --env-file=.env --watch src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "express": "5.3.0", "pg": "8.23.1" },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/node": "24.19.4", "@types/pg": "^8.0.0", "typescript": "7.0.2" }
+}

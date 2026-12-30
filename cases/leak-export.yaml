@@ -1,0 +1,12 @@
+# The wrapper often suggested for an app that only reads variables.
+services:
+  app:
+    image: node:24-slim
+    network_mode: none
+    # #region export
+    entrypoint: sh -c 'export PW="$$(cat /run/secrets/pw)"; exec "$$@"' --
+    # #endregion
+    command: node -e 'setInterval(() => {}, 1000)'
+    secrets: [pw]
+secrets:
+  pw: { file: ./pw.txt }
