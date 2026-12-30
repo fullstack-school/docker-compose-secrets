@@ -26,6 +26,7 @@ export class Lab {
     }
     this.env = {
       ...process.env,
+      GITHUB_ACTIONS: '',
       COMPOSE_PROJECT_NAME: path.basename(this.dir).toLowerCase(),
       ...env,
     };

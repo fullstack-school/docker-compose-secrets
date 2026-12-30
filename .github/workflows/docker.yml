@@ -1,4 +1,4 @@
-# The claims as tests on real Docker Compose, and the leak check on the stack itself.
+# The claims as tests on real Docker Compose.
 name: docker
 on:
   push:
@@ -16,29 +16,16 @@ jobs:
       matrix:
         file: [permissions, settings, change, leaks, stack, leak-check, agents]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - run: npm ci
       - run: bash scripts/install-compose.sh
       - run: sudo useradd other && chmod 755 ~ && docker pull -q node:24-slim
       - run: node --test --test-concurrency=1 --test-reporter=spec test/docker/${{ matrix.file }}.test.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.file == 'leaks'
         with:
           name: leaks
           path: results/raw/
-  # #region job
-  leak-check:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: bash scripts/make-secrets.sh
-      - run: docker compose up -d --build --wait --quiet-pull
-      - run: node scripts/leak-check.ts
-  # #endregion

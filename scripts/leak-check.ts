@@ -74,7 +74,7 @@ const results = await Promise.all(places.map(async ([place, look]) => ({ place, 
 for (const { place, names } of results) {
   console.log(names.length ? `✖ ${place}: ${names.join(', ')}` : `✔ ${place}`);
   if (names.length && process.env.GITHUB_ACTIONS) {
-    console.log(`::error title=Secret in ${place.replace(':', ',')}::${names.join(', ')}`);
+    console.log(`::error title=Secret found::${place}: ${names.join(', ')}`);
   }
 }
 const leaks = results.filter((r) => r.names.length).length;

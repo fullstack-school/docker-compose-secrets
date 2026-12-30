@@ -69,7 +69,8 @@ done
 | `src/leaks.ts`, `scripts/leak-check.ts` | Looks for each secret's value in a running stack and prints its name, never the value |
 | `cases/` | One small Compose file per trap |
 | `runs/` | What nine Claude Code runs wrote |
-| `.github/workflows/docker.yml` | The tests, and the leak check as a CI job |
+| `.github/workflows/leak-check.yml` | The leak check as a CI job, to copy |
+| `.github/workflows/docker.yml` | The tests, on Linux |
 
 ## What the tests prove
 
