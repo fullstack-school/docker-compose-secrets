@@ -7,12 +7,12 @@ x-show: &show
 
 services:
   plain: { <<: *show, secrets: [pw] }
-  # #region owned
   owned:
     <<: *show
+    # #region owned
     secrets:
       - { source: pw, uid: "1000", gid: "1000", mode: 0400 }
-  # #endregion
+    # #endregion
   mode-only:
     <<: *show
     secrets: [{ source: pw, mode: 0400 }]
