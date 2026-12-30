@@ -73,6 +73,9 @@ for (const id of ids) {
 const results = await Promise.all(places.map(async ([place, look]) => ({ place, names: await look() })));
 for (const { place, names } of results) {
   console.log(names.length ? `✖ ${place}: ${names.join(', ')}` : `✔ ${place}`);
+  if (names.length && process.env.GITHUB_ACTIONS) {
+    console.log(`::error title=Secret in ${place.replace(':', ',')}::${names.join(', ')}`);
+  }
 }
 const leaks = results.filter((r) => r.names.length).length;
 console.log(`${Object.keys(secrets).length} secrets, ${places.length} places, ${leaks} with a leak`);
