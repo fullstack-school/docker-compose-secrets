@@ -13,6 +13,7 @@ export class Lab {
   dir: string;
   env: NodeJS.ProcessEnv;
   canary = `canary-${Math.random().toString(36).slice(2, 12)}`;
+  // Compose's log commands drop a last line with no newline, so a secret that gets printed needs one.
 
   /** `files` maps a path in the project folder to a path in this repo. */
   constructor(files: Record<string, string>, env: Record<string, string> = {}) {

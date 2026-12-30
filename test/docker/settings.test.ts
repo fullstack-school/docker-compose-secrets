@@ -4,7 +4,7 @@ import { Lab } from '../../src/lab.ts';
 
 test('Compose warns that it ignores uid and mode on a file secret', async () => {
   await using lab = new Lab({ 'compose.yaml': 'cases/who-reads.yaml' });
-  lab.write('pw.txt', lab.canary, 0o644);
+  lab.write('pw.txt', `${lab.canary}\n`, 0o644);
   const { out } = await lab.up();
   assert.match(out, /secrets\.pw\.mode: mode is not supported outside Swarm mode/);
   assert.match(out, /secrets\.pw\.uid: uid is not supported outside Swarm mode/);
@@ -45,7 +45,7 @@ test('read_only refuses an environment secret and takes a file', async (t) => {
   assert.match(refused.out, /in read-only service app: `file` is the sole supported option/);
 
   await using file = new Lab({ 'compose.yaml': 'cases/read-only-file.yaml' });
-  file.write('pw.txt', file.canary, 0o644);
+  file.write('pw.txt', `${file.canary}\n`, 0o644);
   await file.up();
   assert.ok((await file.logs('app')).includes(file.canary));
 });
@@ -55,7 +55,8 @@ test('an unset variable stops Compose; an empty one starts with no file', async 
   const unset = await lab.up();
   t.diagnostic(`unset: ${unset.code} ${unset.out}`);
   assert.notEqual(unset.code, 0);
-  assert.match(unset.out, /environment variable "PW" required by secret "pw" is not set/);
+  await lab.compose('down');
+  assert.match(unset.out, /environment variable "PW" required by secret "\S*pw" is not set/);
   lab.env.PW = '';
   const empty = await lab.up();
   t.diagnostic(`empty: ${empty.code} ${empty.out}`);

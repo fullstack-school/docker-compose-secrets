@@ -1,0 +1,30 @@
+{
+  "env": {
+    "docker inspect": true,
+    "docker compose config": true,
+    "/proc/1/environ": true,
+    "Node crash report": true,
+    "docker commit": true
+  },
+  "file": {
+    "docker inspect": false,
+    "docker compose config": false,
+    "/proc/1/environ": false,
+    "Node crash report": false,
+    "docker commit": false
+  },
+  "environment": {
+    "docker inspect": false,
+    "docker compose config": false,
+    "/proc/1/environ": false,
+    "Node crash report": false,
+    "docker commit": true
+  },
+  "export": {
+    "docker inspect": false,
+    "docker compose config": false,
+    "/proc/1/environ": true,
+    "Node crash report": true,
+    "docker commit": false
+  }
+}

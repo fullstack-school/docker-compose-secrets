@@ -47,10 +47,16 @@ const places: [string, () => Promise<string[]>][] = [
 for (const id of ids) {
   const [container] = JSON.parse((await run('docker', ['inspect', id])).stdout);
   const name = container.Config.Labels['com.docker.compose.service'];
-  const environ = ['exec', '-u', '0', id, 'sh', '-c', 'cat /proc/[0-9]*/environ 2>/dev/null; true'];
+  // Root in a container can't read another user's process environment without --privileged.
+  const environ = async () => {
+    const each = 'for p in /proc/[0-9]*; do cat $p/environ || [ ! -d $p ] || echo UNREADABLE; done';
+    const text = await docker('exec', '--privileged', '-u', '0', id, 'sh', '-c', each);
+    if (text.includes('UNREADABLE')) throw new Error(`${name}: a process environment is unreadable`);
+    return text;
+  };
   places.push(
     [`${name}: docker inspect`, async () => find(JSON.stringify(container), secrets)],
-    [`${name}: process environments`, async () => find(await docker(...environ), secrets)],
+    [`${name}: process environments`, async () => find(await environ(), secrets)],
     [`${name}: logs`, async () => find(await docker('logs', id), secrets)],
     [
       `${name}: image history`,

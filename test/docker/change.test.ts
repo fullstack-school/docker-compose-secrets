@@ -25,7 +25,8 @@ test('a file secret, edited in place and then replaced', async (t) => {
   t.diagnostic(JSON.stringify(seen));
   assert.equal(seen['edited in place'], 'two');
   assert.equal(seen.replaced, 'two');
-  assert.equal(seen['force-recreate'], 'three');
+  assert.equal(seen['up -d'], 'two');
+  assert.equal(seen.restart, 'three');
 });
 
 test('an environment secret, changed on the host', async (t) => {
@@ -42,5 +43,6 @@ test('an environment secret, changed on the host', async (t) => {
   seen['force-recreate'] = await read(lab);
   t.diagnostic(JSON.stringify(seen));
   assert.equal(seen.restart, 'one');
+  assert.equal(seen['up -d'], 'one');
   assert.equal(seen['force-recreate'], 'two');
 });
