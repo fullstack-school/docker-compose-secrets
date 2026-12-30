@@ -4,6 +4,8 @@ services:
     build: .
     environment:
       DB_HOST: db
+    entrypoint: sh -c 'export SESSION_SECRET="$$(cat /run/secrets/session_secret)"; exec "$$@"' --
+    command: node src/server.ts
     secrets: [db_password, session_secret, webhook_secret]
     ports: ["127.0.0.1:3000:3000"]
     depends_on:
