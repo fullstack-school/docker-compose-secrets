@@ -24,7 +24,7 @@ jobs:
       - run: bash scripts/install-compose.sh
       - run: sudo useradd other && chmod 755 ~ && docker pull -q node:24-slim
       - run: node --test --test-concurrency=1 --test-reporter=spec test/docker/${{ matrix.file }}.test.ts
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.file == 'leaks'
         with:
           name: leaks
